@@ -1,0 +1,59 @@
+/**
+ * style.css - 贪吃蛇游戏样式
+ *
+ * 职责：
+ * - 设置页面基础样式
+ * - 确保画布占满整个浏览器窗口
+ * - 防止滚动条和多余边距
+ */
+
+/* 重置所有元素的默认样式 */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面基础样式 */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* 防止出现滚动条 */
+}
+
+/*  body 样式 */
+body {
+    background-color: #1a1a2e;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 游戏画布样式 */
+#gameCanvas {
+    display: block;
+    background-color: #1a1a2e;
+    /* 确保画布不会超出视口 */
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+/* 防止移动设备上的触摸滚动 */
+body {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* 防止移动设备上的双击缩放 */
+html {
+    touch-action: manipulation;
+}
