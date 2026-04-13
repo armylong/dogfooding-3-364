@@ -66,8 +66,8 @@ export class Snake {
     setDirection(newDirection) {
         // 防止反向移动（不能直接掉头）
         const isOpposite = 
-            (newDirection.x !== 0 && newDirection.x === -this.nextDirection.x) ||
-            (newDirection.y !== 0 && newDirection.y === -this.nextDirection.y);
+            (newDirection.x !== 0 && newDirection.x === -this.direction.x) ||
+            (newDirection.y !== 0 && newDirection.y === -this.direction.y);
         
         if (!isOpposite) {
             this.nextDirection = { ...newDirection };
