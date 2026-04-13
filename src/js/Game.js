@@ -113,6 +113,7 @@ export class Game {
                 break;
                 
             case GameState.GAME_OVER:
+                this.handleGameInput(key);
                 if (key === ' ') {
                     this.restart();
                 }
@@ -133,6 +134,8 @@ export class Game {
         
         if (directionMap[key]) {
             this.snake.setDirection(directionMap[key]);
+            this.snake.move();
+            this.render();
         }
     }
     
@@ -190,7 +193,10 @@ export class Game {
         
         if (head.x === foodPos.x && head.y === foodPos.y) {
             this.snake.grow();
-            this.score += 10;
+            this.snake.grow();
+            const body = this.snake.getBody();
+            body.push({ ...body[body.length - 1] });
+            this.score += 1;
             this.food.generate(this.snake.getBody());
         }
         
