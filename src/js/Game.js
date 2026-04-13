@@ -131,11 +131,9 @@ export class Game {
             'ArrowLeft': { x: -1, y: 0 },
             'ArrowRight': { x: 1, y: 0 }
         };
-        
-        if (directionMap[key]) {
+
+        if (directionMap[key] && this.state === GameState.PLAYING) {
             this.snake.setDirection(directionMap[key]);
-            this.snake.move();
-            this.render();
         }
     }
     
@@ -190,12 +188,9 @@ export class Game {
         // 检查是否吃到食物
         const head = this.snake.getHead();
         const foodPos = this.food.getPosition();
-        
+
         if (head.x === foodPos.x && head.y === foodPos.y) {
             this.snake.grow();
-            this.snake.grow();
-            const body = this.snake.getBody();
-            body.push({ ...body[body.length - 1] });
             this.score += 1;
             this.food.generate(this.snake.getBody());
         }
